@@ -1,0 +1,40 @@
+/* Fonts, brand colours and page transitions shared by all three pages.
+   Nothing here styles an element directly, apart from the flags. */
+@font-face {
+  font-family: 'Saira';
+  src: url('fonts/saira.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 125%;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Atkinson Hyperlegible Next';
+  src: url('fonts/atkinson.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  /* Taken from a paper sea chart and the signal flag locker. */
+  --chart-land: #f2d98b;
+  --chart-shore: #a9c98f;
+  --chart-shallow: #a6d5ec;
+  --chart-mid: #d3ebf5;
+  --chart-deep: #ffffff;
+  --chart-ink: #12263f;
+  --chart-magenta: #b3207f;
+  --flag-red: #d3202f;
+  --flag-yellow: #ffcf1f;
+  --flag-blue: #1546a0;
+
+  --font-display: 'Saira', 'Arial Narrow', sans-serif;
+  --font-text: 'Atkinson Hyperlegible Next', 'Segoe UI', sans-serif;
+}
+
+.hoist { display: inline-flex; gap: 0.12em; vertical-align: middle; }
+.flag { display: block; width: 1em; height: 1em; }
+
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}

@@ -1,0 +1,52 @@
+/* Colours, sizes and shadows. Values follow SAP's Horizon theme: Morning (light) and Evening (dark). */
+:root {
+  color-scheme: light;
+  --bg: #f5f6f7; --shell: #eff1f2; --surface: #fff; --text: #131e29; --label: #556b82; --quiet: #5b738b;
+  --link: #0064d9; --brand: #0070f2; --line: #e5e5e5; --line-strong: #a8b2bd; --hover: #eaecee; --select: #ebf8ff; --select-line: #0064d9;
+  --btn-line: #bcc3ca; --btn-bg: #fff; --btn-text: #0064d9; --on-bg: #edf6ff; --emph: #0070f2; --emph-hover: #0064d9; --emph-text: #fff;
+  --fld-line: #556b81; --fld-bg: #fff; --fld-soft: rgba(85, 107, 129, .25); --req: #ba066c; --focus: #0032a5;
+  --neg: #aa0808; --neg-bg: #ffeaf4; --neg-line: #e90b0b; --cri: #b44f00; --cri-icon: #e76500; --cri-bg: #fff8d6; --cri-line: #dd6100;
+  --pos: #256f3a; --pos-bg: #f5fae5; --pos-line: #30914c; --inf: #0064d9; --inf-bg: #e1f4ff; --inf-line: #0070f2; --neu: #5b738b; --neu-bg: #eff1f2; --neu-line: #788fa6;
+  --c1: #168eff; --c-good: #30914c; --c-bad: #f53232; --c-crit: #e26300; --c-neutral: #758ca4; --c-grid: #e3e8ec;
+  --s0: #0070f2; --s1: #c87b00; --s2: #049f9a; --s3: #8b47d7;
+  --sh0: 0 0 2px rgba(34, 53, 72, .2), 0 2px 4px rgba(34, 53, 72, .12);
+  --sh2: 0 0 2px rgba(34, 53, 72, .3), 0 10px 30px rgba(34, 53, 72, .22);
+  --sh3: 0 0 2px rgba(34, 53, 72, .3), 0 20px 80px rgba(34, 53, 72, .3);
+  --water: #cfe6f5; --water-2: #e3f1fa; --water-3: #f1f8fc; --land: #f1e3bd; --shore: #c3d6ae;
+  --row: 3rem; --ctl: 2.25rem;
+}
+[data-density='compact'] { --row: 2.375rem; --ctl: 1.75rem; }
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #12171c; --shell: #12171c; --surface: #1d232a; --text: #f5f6f7; --label: #9fb1c3; --quiet: #a9b4be;
+  --link: #4db1ff; --brand: #4db1ff; --line: #2e3742; --line-strong: #768ea5; --hover: #222b35; --select: #1d2d3e; --select-line: #4db1ff;
+  --btn-line: #3a4a5a; --btn-bg: #1d232a; --btn-text: #4db1ff; --on-bg: #002643; --emph: #0070f2; --emph-hover: #0064d9; --emph-text: #fff;
+  --fld-line: #a9b4be; --fld-bg: #1d232a; --fld-soft: rgba(169, 180, 190, .28); --req: #ff78a4; --focus: #9ad3ff;
+  --neg: #fa6161; --neg-bg: #350000; --neg-line: #fa6161; --cri: #ffdf72; --cri-icon: #ffdf72; --cri-bg: #382700; --cri-line: #f7bf00;
+  --pos: #97dd40; --pos-bg: #11331a; --pos-line: #6dad1f; --inf: #4db1ff; --inf-bg: #00144a; --inf-line: #4db1ff; --neu: #a9b4be; --neu-bg: #242e38; --neu-line: #8396a8;
+  --c1: #3b8fdd; --c-good: #36a41d; --c-bad: #f83030; --c-crit: #dd6100; --c-neutral: #6f89a1; --c-grid: #2e3742;
+  --s0: #3a8bea; --s1: #d28e05; --s2: #049f9a; --s3: #9a63e0;
+  --sh0: 0 0 0 1px rgba(255, 255, 255, .04), 0 2px 4px rgba(0, 0, 0, .35);
+  --sh2: 0 0 0 1px rgba(255, 255, 255, .16), 0 10px 30px rgba(0, 0, 0, .6);
+  --sh3: 0 0 0 1px rgba(255, 255, 255, .2), 0 20px 80px rgba(0, 0, 0, .7);
+  --water: #1b3a52; --water-2: #17293a; --water-3: #14212d; --land: #3a3626; --shore: #3d4a33;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--text); font: .875rem/1.45 var(--font-text); overflow: hidden; }
+[hidden] { display: none !important; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+a { color: inherit; }
+:focus { outline: none; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ic { width: 1.25rem; height: 1.25rem; flex: none; }
+.dim { color: var(--label); }
+.grow { flex: 1; }
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
+noscript p { padding: 2rem; }

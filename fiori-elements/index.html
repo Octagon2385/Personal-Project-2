@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Port Calls</title>
+  <meta name="description" content="A design mockup of an SAP Fiori elements app for a port, with an X-ray view of the annotations and extensions behind it.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230070f2'/%3E%3Cpath d='M7 10h18M7 16h18M7 22h11' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../shared/brand.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/controls.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/views.css">
+  <link rel="stylesheet" href="css/xray.css">
+</head>
+<body>
+  <div class="frame">
+    <header class="shell" id="shell"></header>
+    <div class="adaptbar" id="adaptbar" hidden></div>
+    <main class="stage" id="stage">
+      <div class="sea-lines" aria-hidden="true"></div>
+      <div class="fcl" id="fcl">
+        <section class="col col--begin" id="begin" aria-label="List"></section>
+        <div class="sep" id="sep" role="separator" aria-orientation="vertical" aria-label="Column width" aria-valuemin="25" aria-valuemax="65" aria-valuenow="38" data-pass></div>
+        <section class="col col--mid" id="mid" aria-label="Port call"></section>
+        <section class="col col--duty" id="duty" aria-label="Duty desk"></section>
+      </div>
+    </main>
+    <aside class="panel" id="panel" aria-label="X-ray and extensions" hidden></aside>
+  </div>
+  <div class="curl" id="curl" aria-hidden="true" hidden><i></i></div>
+  <noscript><p>This page needs JavaScript.</p></noscript>
+  <script src="../shared/port.js"></script>
+  <script src="../shared/flags.js"></script>
+  <script src="js/core.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/extensions.js"></script>
+  <script src="js/adapt.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/list.js"></script>
+  <script src="js/object.js"></script>
+  <script src="js/duty.js"></script>
+  <script src="js/xray.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

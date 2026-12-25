@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Harbour Live, Port of Velmere</title>
+  <meta name="description" content="A harbour master's live desk: a sea chart you can move through time, a berth plan you can rearrange, and every vessel drawn to scale. A freestyle UI5 design mockup.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312263f'/%3E%3Cpath d='M0 23q4-3 8 0t8 0 8 0 8 0v9H0z' fill='%23a6d5ec'/%3E%3Ccircle cx='16' cy='14' r='7' fill='%23fff'/%3E%3Cpath d='M13.5 7.5h5v13h-5z' fill='%23d3202f'/%3E%3Ccircle cx='16' cy='4.5' r='2.5' fill='%23d3202f'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../shared/brand.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="desk" id="desk">
+    <div class="view" id="view">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <canvas id="sheet" tabindex="0" role="application" aria-label="Sea chart of the Port of Velmere" aria-describedby="chart-keys chart-now"></canvas>
+      <p id="chart-keys" class="unseen">Arrow keys move the chart, plus and minus zoom, 0 shows the whole harbour, V changes between the raised and the flat view, square brackets step through the vessels. The Vessels button opens the same information as a list.</p>
+      <p id="chart-now" class="unseen"></p>
+    </div>
+
+    <header class="masthead" id="masthead">
+      <a class="back" href="../index.html"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M7.5 2 3.5 6l4 4"/></svg>Port of Velmere</a>
+      <h1>Harbour Live</h1>
+      <section class="solve" id="solve" aria-labelledby="solve-title">
+        <h2 id="solve-title"><button type="button" id="solve-toggle" aria-expanded="true" aria-controls="solve-list"><span id="solve-count"></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button></h2>
+        <ul id="solve-list"></ul>
+      </section>
+    </header>
+
+    <nav class="tools" aria-label="Panels and sound">
+      <button type="button" data-panel="vessels" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h18l-2.5 5h-13z"/><path d="M7 14V9h7v5M10.500 9V5"/></svg><span>Vessels</span></button>
+      <button type="button" data-panel="built" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.500v9L12 21l8-4.500v-9z"/><path d="m4 7.500 8 4.500 8-4.500M12 12v9"/></svg><span>How it's built</span></button>
+      <button type="button" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15 9q2 3 0 6M17.800 6.500q3.800 5.500 0 11"/><path class="off" d="m15.500 9.500 5 5m0-5-5 5"/></svg><span>Sound</span></button>
+    </nav>
+
+    <div class="lens" role="group" aria-label="Chart view">
+      <button type="button" id="view-mode" aria-label="Flat chart" title="Flat chart"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="raised" d="M4 15.500 9 8h6l5 7.500zM4 18.500h16"/><path class="flat" d="M5 5h14v14H5zM5 12h14M12 5v14"/></svg></button>
+      <button type="button" id="north" aria-label="Turn north up" title="Turn north up"><svg viewBox="0 0 24 24" aria-hidden="true"><g id="needle"><path d="M12 3 8.500 12h7z" class="n"/><path d="M12 21 8.500 12h7z"/></g></svg></button>
+      <button type="button" id="closer" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button type="button" id="wider" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+      <button type="button" id="whole" aria-label="Whole harbour" title="Whole harbour"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+
+    <aside class="slip" id="slip" aria-labelledby="slip-title" hidden></aside>
+
+    <section class="strip" id="strip" aria-label="Time, tide and berth plan">
+      <div class="watch">
+        <div class="clock" id="clock" aria-hidden="true"></div>
+        <p class="date" id="date" aria-hidden="true"></p>
+        <div class="play">
+          <button type="button" id="play" aria-label="Play time"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="go" d="M7 4.500v15l12.500-7.500z"/><path class="hold" d="M6.500 5h4v14h-4zM13.500 5h4v14h-4z"/></svg></button>
+          <fieldset class="rate" id="rate"><legend class="unseen">Harbour time that passes each second</legend>
+            <label><input type="radio" name="rate" value="0.1667"><span>10 min</span></label>
+            <label><input type="radio" name="rate" value="0.5" checked><span>30 min</span></label>
+            <label><input type="radio" name="rate" value="2"><span>2 h</span></label>
+          </fieldset>
+          <button type="button" id="now">Now</button>
+        </div>
+      </div>
+      <div class="tide" id="tide">
+        <div class="roll" id="roll"></div>
+        <div class="playhead" id="playhead" role="slider" tabindex="0" aria-label="Chosen time" aria-valuemin="-24" aria-valuemax="48" aria-orientation="horizontal">
+          <svg viewBox="0 0 40 60" aria-hidden="true"><g id="buoy"><path d="M20 8v7" stroke="#12263f" stroke-width="2"/><circle cx="20" cy="6" r="4.500" fill="#d3202f" stroke="#fff" stroke-width="1.200"/><circle cx="20" cy="27" r="12" fill="#fff" stroke="#fff" stroke-width="2.500"/><path d="M12.600 17.600a12 12 0 0 0 0 18.800q-4-9.400 0-18.800zM16.500 15.600h7q3 11.400 0 22.800h-7q-3-11.400 0-22.800zM27.400 17.600a12 12 0 0 1 0 18.800q4-9.400 0-18.800z" fill="#d3202f"/><circle cx="20" cy="27" r="12" fill="none" stroke="#12263f" stroke-width="1.500"/></g></svg>
+          <span class="level" id="level" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="plan" id="plan">
+        <div class="berths" id="berths"></div>
+        <div class="lanes" id="lanes"><div class="roll" id="lane-roll"></div></div>
+        <button type="button" class="open-plan" id="open-plan" aria-expanded="false" aria-controls="plan"><span>Open berth plan</span></button>
+      </div>
+      <div class="plan-bar" id="plan-bar">
+        <p id="plan-hint"></p>
+        <button type="button" id="undo" disabled>Undo</button>
+        <button type="button" id="reset" disabled>Reset plan</button>
+        <button type="button" id="close-plan">Close plan</button>
+      </div>
+      <div class="tag" id="tag" aria-hidden="true" hidden></div>
+    </section>
+    <p class="unseen" id="say" role="status" aria-live="polite"></p>
+  </main>
+  <noscript><p class="noscript">Harbour Live needs JavaScript to draw the chart. <a href="../index.html">Back to the Port of Velmere</a></p></noscript>
+
+  <script src="../shared/port.js"></script>
+  <script src="../shared/flags.js"></script>
+  <script src="js/harbour.js"></script>
+  <script src="js/voyages.js"></script>
+  <script src="js/plan.js"></script>
+  <script src="js/models.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/flat.js"></script>
+  <script src="js/fleet.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/strip.js"></script>
+  <script src="js/slip.js"></script>
+  <script src="js/sound.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

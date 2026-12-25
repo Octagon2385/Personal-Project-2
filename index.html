@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Port of Velmere: one harbour, built two ways</title>
+  <meta name="description" content="The same ships in an SAP Fiori elements table and on a freestyle UI5 sea chart. Two design mockups of one invented port.">
+  <meta name="theme-color" content="#1546a0">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23a6d5ec' d='M0 0h32v32H0z'/%3E%3Cpath fill='%231546a0' d='M0 0h16v32H0z'/%3E%3Cpath fill='%23fff' d='M3 10h13v12H3z'/%3E%3Cpath fill='%23d3202f' d='M16 10c6 0 11 3 13 6-2 3-7 6-13 6z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="shared/brand.css">
+  <link rel="stylesheet" href="main/main.css">
+  <noscript><style>.how, .grip, .counters { display: none; }</style></noscript>
+  <script src="main/return.js"></script>
+</head>
+<body>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="scene" id="scene">
+        <svg class="chart" id="chart" aria-hidden="true" focusable="false"></svg>
+
+        <div class="mast" id="mast">
+          <p class="port"><span class="port-flags"></span>Port of Velmere</p>
+          <h1 id="title">One harbour, built two ways</h1>
+          <p class="how">Drag the line. Table rows that cross it put out to sea, and ships come in as rows.</p>
+        </div>
+
+        <!-- The table side lies over the chart, up to the line. It repeats the heading in white. -->
+        <div class="table-side" id="tableSide" aria-hidden="true">
+          <div class="mast">
+            <p class="port"><span class="port-flags"></span>Port of Velmere</p>
+            <p class="title">One harbour, built two ways</p>
+            <p class="how">Drag the line. Table rows that cross it put out to sea, and ships come in as rows.</p>
+          </div>
+        </div>
+
+        <!-- Rows, ships, water and the line itself are drawn here. -->
+        <canvas class="fleet" id="fleet" aria-hidden="true"></canvas>
+
+        <div class="counters" id="counters" aria-hidden="true">
+          <span class="count count-rows"><span class="roll" id="rows"><b></b></span> <span id="rowsWord">rows</span></span>
+          <span class="count count-ships"><span class="roll" id="ships"><b></b></span> <span id="shipsWord">ships</span></span>
+        </div>
+
+        <a class="jump" href="#which">When to use which</a>
+
+        <div class="grip" id="grip" role="slider" tabindex="0" data-up="60" aria-label="Line between the table and the sea chart"
+          aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <span class="grip-face"><svg viewBox="0 0 40 24" aria-hidden="true"><path class="to-left" d="M14 4 6 12l8 8"/><path class="to-right" d="m26 4 8 8-8 8"/></svg></span>
+        </div>
+
+        <div class="picker" id="picker" role="group" aria-label="Vessels. Press Enter to send one across the line."></div>
+      </div>
+
+      <nav class="doors" aria-label="Choose a site">
+        <a class="door door-elements" id="doorElements" href="fiori-elements/index.html">
+          <canvas class="door-flag" aria-hidden="true"></canvas>
+          <span class="door-name">Fiori elements</span>
+          <span class="door-what">Pages generated from annotations, then extended with your own columns, sections and actions.</span>
+          <span class="door-open"><span>Open Manage Port Calls</span></span>
+        </a>
+        <a class="door door-freestyle" id="doorFreestyle" href="freestyle/index.html">
+          <canvas class="door-flag" aria-hidden="true"></canvas>
+          <span class="door-name">Freestyle UI5</span>
+          <span class="door-what">A live sea chart, a tide to scrub and a berth plan to drag, with every part built by hand.</span>
+          <span class="door-open"><span>Open Harbour Live</span></span>
+        </a>
+      </nav>
+    </section>
+
+    <section class="which" id="which" aria-labelledby="which-title">
+      <h2 id="which-title">How much of the screen should be yours?</h2>
+      <p class="lead">Start on the left. Move right only when the option before it can't do the job, which is also SAP's advice.</p>
+
+      <div class="app" id="app" data-mode="generated">
+        <svg id="drawing" viewBox="0 0 1160 372" role="img" aria-label="Sketch of one app screen, showing which parts are generated from annotations and which are your own code"></svg>
+        <p class="key"><span class="key-sap">Generated</span><span class="key-own">Your own code</span></p>
+      </div>
+
+      <div class="modes" id="modes">
+        <div class="mode" data-mode="generated">
+          <h3><button type="button" aria-pressed="true">Fiori elements, as generated</button></h3>
+          <p>For finding, opening and editing business records, when a standard layout fits.</p>
+          <dl>
+            <dt>You write</dt><dd>Annotations on an OData service, and hardly any UI code</dd>
+            <dt>Upkeep</dt><dd>More of it on SAP's side</dd>
+          </dl>
+        </div>
+        <div class="mode" data-mode="extended">
+          <h3><button type="button" aria-pressed="false">Fiori elements, extended</button></h3>
+          <p>For apps where the layout fits but some parts have to be your own.</p>
+          <dl>
+            <dt>You write</dt><dd>Custom columns, actions, sections or whole pages, which can reuse SAP's building blocks</dd>
+            <dt>Upkeep</dt><dd>Shared. Each extension is yours to look after</dd>
+          </dl>
+        </div>
+        <div class="mode" data-mode="freestyle">
+          <h3><button type="button" aria-pressed="false">Freestyle UI5</button></h3>
+          <p>For screens no layout covers, such as a map, a planning board or a live view.</p>
+          <dl>
+            <dt>You write</dt><dd>The whole page: views, controllers and any custom controls, in JavaScript or TypeScript</dd>
+            <dt>Upkeep</dt><dd>More of it on yours, along with keeping it true to Fiori design</dd>
+          </dl>
+        </div>
+        <span class="marker" aria-hidden="true"></span>
+      </div>
+
+      <p class="sources">Based on SAP's <a href="https://github.com/SAP-docs/sapui5/blob/main/docs/02_Read-Me-First/developing-apps-with-modern-concepts-guidance-for-developers-4cb54eb.md">guidance for developers</a> in the SAPUI5 documentation and the <a href="https://learning.sap.com/courses/fiori-development/getting-started-with-the-flexibility-of-the-programming-model">flexible programming model</a> course on SAP Learning.</p>
+    </section>
+  </main>
+
+  <footer class="note">
+    <p>These are design mockups in plain HTML, CSS and JavaScript, not running UI5 apps. The port, its ships and its companies are made up. This project is not affiliated with or endorsed by SAP.</p>
+  </footer>
+
+  <script src="shared/port.js"></script>
+  <script src="shared/flags.js"></script>
+  <script src="main/chart.js"></script>
+  <script src="main/scene.js"></script>
+  <script src="main/which.js"></script>
+</body>
+</html>
